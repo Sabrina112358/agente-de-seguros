@@ -1,4 +1,4 @@
-# Proteção Bem-Estar — descrição comercial (Magalu)
+# Proteção Bem-Estar — descrição comercial (parceiro)
 
 > Fonte: material comercial da oferta (prints do app, dez/2026). Os serviços abaixo **não** estão nas Condições Gerais do seguro de vida; são assistências/benefícios agregados. A Proteção Bem-Estar **não é plano de saúde**. Itens marcados *[confirmar]* precisam de validação.
 

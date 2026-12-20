@@ -11,7 +11,7 @@ STORE = carregar()
 
 
 def nova():
-    return {"id": "t", "parceiro": "magalu", "canal": "plugin", "status": "em_andamento", "produto": None, "plano": None,
+    return {"id": "t", "parceiro": "parceiro_demo", "canal": "plugin", "status": "em_andamento", "produto": None, "plano": None,
             "dados": {}, "proposta": None, "apolice": None, "mensagens": [], "eventos": [], "log": [], "ui": []}
 
 

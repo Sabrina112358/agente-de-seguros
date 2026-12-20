@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Demo – Agente de Vendas Cardif</title>
+<title>Demo – Agente de Vendas de Seguros</title>
 <style>
   :root{--primaria:#0086ff;--cta:#05a335;--destaque:#ff2d87;--fundo:#f2f4f5;--txt:#222;--muted:#6b7280}
   *{box-sizing:border-box}
@@ -40,7 +40,7 @@
 <body>
 <div class="wrap">
   <div class="phone">
-    <header><div class="av" id="av">·</div><div><div class="t" id="nome">Carregando…</div><div class="s">online · seguros Cardif</div></div></header>
+    <header><div class="av" id="av">·</div><div><div class="t" id="nome">Carregando…</div><div class="s">online · seguros</div></div></header>
     <div id="chat"></div>
     <footer><input id="inp" placeholder="Digite sua mensagem..." autocomplete="off"><button id="env" aria-label="Enviar">➤</button></footer>
   </div>
@@ -48,12 +48,12 @@
     <h3>Painel da demo</h3>
     <button class="chip" id="reiniciar">↺ Nova conversa</button>
     <p><b>Estado da sessão</b> (guardado pela API)</p><pre id="estado">—</pre>
-    <p><b>Eventos emitidos</b> (webhooks para parceiro/Cardif)</p><pre id="eventos">—</pre>
-    <p style="color:#6b7280">Preços vêm de <code>data/ofertas/magalu.json</code>, regras de <code>data/produtos</code> e <code>data/dados_obrigatorios</code>, dúvidas de <code>data/cg</code> e <code>data/descricoes</code>. Pagamento e emissão são simulados.</p>
+    <p><b>Eventos emitidos</b> (webhooks para parceiro/seguradora)</p><pre id="eventos">—</pre>
+    <p style="color:#6b7280">Preços vêm de <code>data/ofertas/&lt;parceiro&gt;.json</code>, regras de <code>data/produtos</code> e <code>data/dados_obrigatorios</code>, dúvidas de <code>data/cg</code> e <code>data/descricoes</code>. Pagamento e emissão são simulados.</p>
   </div>
 </div>
 <script>
-const PARCEIRO = new URLSearchParams(location.search).get("parceiro") || "magalu";
+const PARCEIRO = new URLSearchParams(location.search).get("parceiro") || "parceiro_demo";
 const $ = (id) => document.getElementById(id);
 let sessao = null, eventos = [], ocupado = false, selo = "";
 

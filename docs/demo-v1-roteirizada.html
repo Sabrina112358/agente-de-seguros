@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Demo – Agente de Vendas Cardif (parceiro: Magalu)</title>
+<title>Demo – Agente de Vendas de Seguros (parceiro demo)</title>
 <style>
   :root{--primary:#0086ff;--primary-dark:#0070d6;--cta:#05a335;--accent:#ff2d87;--bg:#f2f4f5;--text:#222;--muted:#6b7280;--bubble-agent:#fff;--bubble-user:#0086ff;--bubble-user-text:#fff;--radius:16px}
   body.wa{--primary:#075e54;--primary-dark:#054d44;--cta:#25d366;--accent:#25d366;--bg:#e5ddd5;--bubble-user:#dcf8c6;--bubble-user-text:#111;--radius:8px}
@@ -53,9 +53,9 @@
 <div class="wrap">
   <div class="phone">
     <header>
-      <div class="avatar" id="avatar">M</div>
-      <div><div class="t" id="hTitle">Assistente de Seguros</div><div class="s" id="hSub">online · Magalu Seguros</div></div>
-      <div class="partner-tag" id="ptag">Seguros Cardif</div>
+      <div class="avatar" id="avatar">L</div>
+      <div><div class="t" id="hTitle">Assistente de Seguros</div><div class="s" id="hSub">online · Loja Parceira</div></div>
+      <div class="partner-tag" id="ptag">Seguradora parceira</div>
     </header>
     <div id="chat"></div>
     <footer>
@@ -73,7 +73,7 @@
     <button class="chip" id="restart" style="margin-bottom:10px">↺ Reiniciar conversa</button>
     <div><b>Estado da sessão</b> (o que a API manteria por cliente):</div>
     <pre id="state"></pre>
-    <div><b>Último evento emitido</b> (webhook p/ parceiro/Cardif):</div>
+    <div><b>Último evento emitido</b> (webhook p/ parceiro/seguradora):</div>
     <pre id="event">—</pre>
     <div class="note">Demo roteirizada (sem LLM): o mesmo motor de conversa atende os dois canais; só o tema muda. Preços fixos por produto, vindos do catálogo abaixo no código (<code>CATALOG</code>). Pagamento e emissão são simulados.</div>
   </div>
@@ -82,15 +82,15 @@
 <script>
 /* ===== Config white-label do parceiro ===== */
 const PARTNER = {
-  id:"magalu", name:"Magalu", assistant:"Assistente de Seguros",
-  insurer:"Cardif", channels:["plugin","whatsapp"],
+  id:"parceiro_demo", name:"Loja Parceira", assistant:"Assistente de Seguros",
+  insurer:"Seguradora parceira", channels:["plugin","whatsapp"],
   products:["casa_protegida","bem_estar"]
 };
 
 /* ===== Catálogo (preço fixo por plano) ===== */
 const CATALOG = {
   casa_protegida:{
-    name:"Casa Protegida", insurer:"Cardif do Brasil Vida e Previdência", susep:"15414.901351/2016-11",
+    name:"Casa Protegida", insurer:"Seguradora parceira (demo)", susep:"15414.901351/2016-11",
     pitch:"Assistências 24h (encanador, eletricista, chaveiro e mais) + coberturas para o seu lar.",
     plans:[
       {id:"cp12", name:"12 meses de proteção", installments:12, price:20.75},
@@ -102,7 +102,7 @@ const CATALOG = {
     bonus:"Sorteio de R$ 10 mil por 3 meses."
   },
   bem_estar:{
-    name:"Proteção Bem-Estar", insurer:"Cardif Seguros e Previdência", susep:"15414.607018/2025-17",
+    name:"Proteção Bem-Estar", insurer:"Seguradora parceira (demo)", susep:"15414.607018/2025-17",
     pitch:"Telemedicina, terapia online e apoio financeiro. Não é plano de saúde.",
     plans:[
       {id:"beU", name:"Único (para você)", price:12.42, desc:"Telemedicina, terapia online, vida R$ 10 mil"},
@@ -160,7 +160,7 @@ function go(step){
 
 const FLOW = {
   start(){
-    say(`Oi! Eu sou o ${PARTNER.assistant} da <b>${PARTNER.name}</b>, com seguros ${PARTNER.insurer}. 😊\nPosso te ajudar a proteger sua casa ou cuidar de você e da sua família. O que você procura?`);
+    say(`Oi! Eu sou o ${PARTNER.assistant} da <b>${PARTNER.name}</b>, com seguros de uma seguradora parceira. 😊\nPosso te ajudar a proteger sua casa ou cuidar de você e da sua família. O que você procura?`);
     chips([["🏠 Proteger minha casa",()=>{S.product="casa_protegida";go("cp_intro")}],
            ["💙 Cuidar da minha saúde e bem-estar",()=>{S.product="bem_estar";go("be_intro")}],
            ["Quero tirar uma dúvida",()=>go("faq")]]);
@@ -229,7 +229,7 @@ const FLOW = {
   },
   pay(){
     say("Como prefere pagar? (cobrança recorrente no cartão do parceiro)");
-    chips([["💳 Cartão Magalu ****4321",()=>go("done")],["Pix (1ª parcela)",()=>go("done")]]);
+    chips([["💳 Cartão da loja ****4321",()=>go("done")],["Pix (1ª parcela)",()=>go("done")]]);
   },
   done(){
     const pl=planOf(), policy="CDF-"+Date.now().toString().slice(-8);
@@ -279,7 +279,7 @@ function onSend(){
 function setChannel(ch){
   channel=ch; document.body.classList.toggle("wa",ch==="whatsapp");
   $("chPlugin").classList.toggle("on",ch==="plugin"); $("chWa").classList.toggle("on",ch==="whatsapp");
-  $("hSub").textContent = ch==="whatsapp" ? "Conta comercial · Magalu" : "online · Magalu Seguros";
+  $("hSub").textContent = ch==="whatsapp" ? "Conta comercial · Loja Parceira" : "online · Loja Parceira";
   reset();
 }
 $("send").onclick=onSend; $("inp").onkeydown=e=>{if(e.key==="Enter")onSend();};

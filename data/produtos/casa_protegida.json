@@ -2,7 +2,7 @@
   "id": "casa_protegida",
   "nome": "Casa Protegida",
   "tipo": "residencial",
-  "seguradora": "Cardif do Brasil Vida e Previdência S.A.",
+  "seguradora": "Seguradora parceira (demo)",
   "susep": "15414.901351/2016-11",
   "condicoes_gerais": { "arquivo": "cg/casa_protegida.json", "versao": "dez/2025" },
   "descricao_comercial": "descricoes/casa_protegida.md",

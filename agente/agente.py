@@ -13,7 +13,7 @@ MAX_PASSOS = 10
 def prompt_sistema(store, parceiro_id):
     p = store["parceiros"][parceiro_id]["parceiro"]
     produtos = "\n".join(f"- {x['id']}: {x['nome']}. {x['resumo']}" for x in store["produtos"].values())
-    return f"""Você é o {p['assistente']}. Você vende seguros da Cardif dentro dos canais da {p['nome']}.
+    return f"""Você é o {p['assistente']}. Você vende seguros dentro dos canais da {p['nome']}.
 Responda sempre em português do Brasil, com tom {p['tom_de_voz']}. Mensagens curtas, de no máximo 3 frases.
 
 Produtos:

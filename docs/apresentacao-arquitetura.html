@@ -49,18 +49,18 @@ footer{color:var(--mute);font-size:13px;padding:40px 0 48px}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}.steps div{border-inline-end:0;border-bottom:1.5px solid var(--line)}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
 <header><div class="wrap">
-<h1>Um agente, vários canais: a Cardif vende no layout do parceiro, com regras e fontes centralizadas</h1>
+<h1>Um agente, vários canais: a seguradora vende no layout do parceiro, com regras e fontes centralizadas</h1>
 <p>O cliente conversa onde já está (WhatsApp, app ou site do parceiro). Todos os canais falam com a mesma API, implantada na plataforma Domino. O agente consulta produto, Condições Gerais e preços do parceiro, e fecha a venda com pagamento e emissão.</p>
 </div></header>
 
 <main class="wrap">
 <figure>
 <div class="scroll">
-<svg viewBox="0 0 1200 720" role="img" aria-label="Três canais (WhatsApp, plugin do parceiro e outros chats via API) chegam à API do agente Cardif. O agente consulta cinco fontes: catálogo de produtos, Condições Gerais, de-para do parceiro, dados obrigatórios e descrições comerciais. A venda fecha com pagamento, emissão da apólice e envio ao cliente no mesmo canal.">
+<svg viewBox="0 0 1200 720" role="img" aria-label="Três canais (WhatsApp, plugin do parceiro e outros chats via API) chegam à API do agente. O agente consulta cinco fontes: catálogo de produtos, Condições Gerais, de-para do parceiro, dados obrigatórios e descrições comerciais. A venda fecha com pagamento, emissão da apólice e envio ao cliente no mesmo canal.">
 <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
 
 <text class="col" x="20" y="70">1 · Onde o cliente está</text>
-<text class="col" x="330" y="70">2 · O que a Cardif opera</text>
+<text class="col" x="330" y="70">2 · O que a seguradora opera</text>
 <text class="col" x="850" y="70">3 · De onde vem a informação</text>
 
 <!-- canais -->
@@ -112,7 +112,7 @@ footer{color:var(--mute);font-size:13px;padding:40px 0 48px}
 <rect class="box" x="850" y="100" width="330" height="78" rx="10"/>
 <text class="t" x="866" y="128">Catálogo de produtos</text>
 <text class="s" x="866" y="148">Coberturas, capitais, carência, exclusões</text>
-<text class="s" x="866" y="166">Dono: Produto Cardif</text>
+<text class="s" x="866" y="166">Dono: Produto (seguradora)</text>
 
 <rect class="box" x="850" y="190" width="330" height="78" rx="10"/>
 <text class="t" x="866" y="218">Condições Gerais (CG)</text>
@@ -152,7 +152,7 @@ footer{color:var(--mute);font-size:13px;padding:40px 0 48px}
 <rect class="box todo" x="560" y="600" width="210" height="96" rx="10"/>
 <text class="t" x="576" y="628">Emissão da apólice</text>
 <text class="s" x="576" y="648">Sistema de emissão</text>
-<text class="s" x="576" y="664">da Cardif</text>
+<text class="s" x="576" y="664">da seguradora</text>
 <text class="s" x="576" y="684">Simulado na demo</text>
 
 <rect class="box" x="850" y="600" width="330" height="96" rx="10"/>
@@ -169,7 +169,7 @@ footer{color:var(--mute);font-size:13px;padding:40px 0 48px}
 <rect class="box todo" x="20" y="22" width="22" height="14" rx="3"/><text class="lbl" x="50" y="33">contorno tracejado = ainda não construído</text>
 </svg>
 </div>
-<figcaption>Fluxo de uma venda: o canal leva a mensagem à API, o agente consulta as fontes oficiais e só emite após pagamento confirmado. Exemplo inicial com o primeiro parceiro (Magalu) e dois produtos (Casa Protegida e Proteção Bem-Estar).</figcaption>
+<figcaption>Fluxo de uma venda: o canal leva a mensagem à API, o agente consulta as fontes oficiais e só emite após pagamento confirmado. Exemplo inicial com o primeiro parceiro (varejista) e dois produtos (Casa Protegida e Proteção Bem-Estar).</figcaption>
 </figure>
 
 <section>
@@ -181,12 +181,12 @@ footer{color:var(--mute);font-size:13px;padding:40px 0 48px}
 <h2>Pagamento: duas formas possíveis, ainda a decidir</h2>
 <div class="grid">
 <div class="card"><h3>Checkout do parceiro <span class="rec">Sugestão para o piloto</span></h3>
-<p>O cliente paga no app do parceiro, com cartão já salvo. O parceiro repassa à Cardif.</p>
+<p>O cliente paga no app do parceiro, com cartão já salvo. O parceiro repassa à seguradora.</p>
 <p class="pro">Maior conversão: sem sair do app, sem digitar cartão.</p>
 <p class="con">Depende de integração do parceiro e de acordo de repasse.</p></div>
-<div class="card"><h3>Link de pagamento Cardif</h3>
-<p>O agente envia um link Pix ou cartão de um gateway contratado pela Cardif.</p>
-<p class="pro">Funciona igual em qualquer canal, inclusive WhatsApp. Cardif controla o recebimento.</p>
+<div class="card"><h3>Link de pagamento da seguradora</h3>
+<p>O agente envia um link Pix ou cartão de um gateway contratado pela seguradora.</p>
+<p class="pro">Funciona igual em qualquer canal, inclusive WhatsApp. A seguradora controla o recebimento.</p>
 <p class="con">Cliente sai da conversa para pagar, o que costuma derrubar conversão.</p></div>
 </div>
 </section>
@@ -209,7 +209,7 @@ const steps=[["Descobre","Pergunta no chat ou recebe a oferta no canal"],["Escol
 document.getElementById('steps').innerHTML=steps.map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
 const st=[["Plugin do parceiro","Chat com a marca do parceiro funcionando","Testar com clientes reais"],["API para outros chats","Pronta, sem autenticação do parceiro","Chave por parceiro e limites de uso"],["WhatsApp","Não iniciado","Contratar provedor oficial e aprovar mensagens na Meta"],["Fontes (produto, CG, preços)","Arquivos simples, editados à mão","Painel de gestão ou base de dados"],["Plataforma","Demo roda fora da Domino","Implantar API e agente na Domino"],["Modelo de linguagem","Demo escrita para outro modelo","Adaptar e testar com Gemma na Domino"],["Pagamento","Simulado","Escolher modelo e integrar"],["Emissão","Simulada","Integrar ao sistema de emissão"]];
 document.getElementById('st').innerHTML=st.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
-const risks=[["Quem é dono do cliente","No WhatsApp a conversa é da Cardif; no plugin, do parceiro. Isso muda contrato, LGPD e quem pode recontatar."],["WhatsApp tem custo e regras","Cobrança por conversa, mensagens ativas só com modelos aprovados e consentimento do cliente."],["IA não decide preço nem aceite","Preço, elegibilidade e emissão ficam em regras fixas. A IA conversa; o sistema decide. Reduz risco regulatório."],["Modelo é peça trocável","Gemma rodando na Domino mantém os dados dentro da casa, mas exige GPU reservada e testes de qualidade em português e no uso de ferramentas."],["Domino é ambiente de dados, não de chat","Conversas precisam de banco próprio (não ficam em memória), e WhatsApp e parceiros exigem endpoint público, seguro e sempre no ar. Validar com a TI."],["CG precisa de versão","Cada venda deve guardar qual versão da CG e do preço valia no momento. Hoje isso ainda é manual."]];
+const risks=[["Quem é dono do cliente","No WhatsApp a conversa é da seguradora; no plugin, do parceiro. Isso muda contrato, LGPD e quem pode recontatar."],["WhatsApp tem custo e regras","Cobrança por conversa, mensagens ativas só com modelos aprovados e consentimento do cliente."],["IA não decide preço nem aceite","Preço, elegibilidade e emissão ficam em regras fixas. A IA conversa; o sistema decide. Reduz risco regulatório."],["Modelo é peça trocável","Gemma rodando na Domino mantém os dados dentro da casa, mas exige GPU reservada e testes de qualidade em português e no uso de ferramentas."],["Domino é ambiente de dados, não de chat","Conversas precisam de banco próprio (não ficam em memória), e WhatsApp e parceiros exigem endpoint público, seguro e sempre no ar. Validar com a TI."],["CG precisa de versão","Cada venda deve guardar qual versão da CG e do preço valia no momento. Hoje isso ainda é manual."]];
 document.getElementById('risks').innerHTML=risks.map(([h,p])=>`<div class="card"><h3>${h}</h3><p>${p}</p></div>`).join('');
 }
 </script>

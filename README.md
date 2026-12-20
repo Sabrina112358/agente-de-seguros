@@ -42,7 +42,7 @@ python -m unittest -v                   # testes com modelo simulado
 ## Onde fica cada coisa
 | Pasta | O que é | Quem edita |
 |---|---|---|
-| `data/produtos/*.json` | Produto: coberturas, LMI/capitais, carência, franquia, exclusões. Independe do parceiro. | Produto Cardif |
+| `data/produtos/*.json` | Produto: coberturas, LMI/capitais, carência, franquia, exclusões. Independe do parceiro. | Produto (seguradora) |
 | `data/ofertas/<parceiro>.json` | **De-para** parceiro × plano → preço fixo, SKU do parceiro, vigência do preço. Também tema visual e tom de voz. | Comercial / parceiro |
 | `data/dados_obrigatorios/*.json` | Campos por seguro, em ordem de **prioridade**, com validação, LGPD e perguntas de **elegibilidade** que bloqueiam a venda. | Produto / compliance |
 | `data/descricoes/*.md` | Descrição comercial: serviços que **não estão na CG** (assistências 24h, telemedicina, sorteio). `[confirmar]` = pendente. | Marketing / produto |

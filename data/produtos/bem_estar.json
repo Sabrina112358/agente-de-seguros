@@ -2,7 +2,7 @@
   "id": "bem_estar",
   "nome": "Proteção Bem-Estar",
   "tipo": "vida",
-  "seguradora": "Cardif do Brasil Seguros e Previdência S.A.",
+  "seguradora": "Seguradora parceira (demo)",
   "susep": "15414.607018/2025-17",
   "condicoes_gerais": { "arquivo": "cg/bem_estar.json", "versao": "03/2026" },
   "descricao_comercial": "descricoes/bem_estar.md",

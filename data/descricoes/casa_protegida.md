@@ -1,4 +1,4 @@
-# Casa Protegida — descrição comercial (Magalu)
+# Casa Protegida — descrição comercial (parceiro)
 
 > Fonte: material comercial da oferta (prints do app, dez/2026). Itens aqui **não** estão nas Condições Gerais; são serviços e benefícios do produto. Itens marcados *[confirmar]* precisam de validação do time de produto.
 
