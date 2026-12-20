@@ -1,0 +1,14 @@
+{
+  "produto": "casa_protegida",
+  "observacao": "Campos em ordem de prioridade. Os de tipo 'elegibilidade' são perguntados antes de mostrar planos e bloqueiam a venda se a resposta não for a esperada.",
+  "campos": [
+    { "id": "imovel_alvenaria", "rotulo": "O imóvel é de alvenaria?", "tipo": "elegibilidade", "prioridade": 1, "obrigatorio": true, "esperado": true, "motivo_recusa": "O Casa Protegida só cobre imóveis de alvenaria." },
+    { "id": "residencia_fixa", "rotulo": "É sua residência fixa (não é casa de veraneio)?", "tipo": "elegibilidade", "prioridade": 2, "obrigatorio": true, "esperado": true, "motivo_recusa": "O seguro vale apenas para residência fixa." },
+    { "id": "uso_residencial", "rotulo": "O imóvel é usado como moradia (não só comercial)?", "tipo": "elegibilidade", "prioridade": 3, "obrigatorio": true, "esperado": true, "motivo_recusa": "Imóveis de uso exclusivamente comercial não são cobertos." },
+    { "id": "nome", "rotulo": "Nome completo", "tipo": "texto", "prioridade": 10, "obrigatorio": true, "validacao": "nome_completo", "lgpd": "pessoal" },
+    { "id": "cpf", "rotulo": "CPF", "tipo": "texto", "prioridade": 11, "obrigatorio": true, "validacao": "cpf", "lgpd": "pessoal" },
+    { "id": "email", "rotulo": "E-mail para receber o certificado", "tipo": "texto", "prioridade": 12, "obrigatorio": true, "validacao": "email", "lgpd": "pessoal" },
+    { "id": "cep_imovel", "rotulo": "CEP do imóvel segurado", "tipo": "texto", "prioridade": 13, "obrigatorio": true, "validacao": "cep", "lgpd": "pessoal" },
+    { "id": "numero_complemento", "rotulo": "Número e complemento do imóvel", "tipo": "texto", "prioridade": 14, "obrigatorio": true, "lgpd": "pessoal" }
+  ]
+}

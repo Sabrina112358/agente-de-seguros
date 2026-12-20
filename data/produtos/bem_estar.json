@@ -1,0 +1,28 @@
+{
+  "id": "bem_estar",
+  "nome": "Proteção Bem-Estar",
+  "tipo": "vida",
+  "seguradora": "Cardif do Brasil Seguros e Previdência S.A.",
+  "susep": "15414.607018/2025-17",
+  "condicoes_gerais": { "arquivo": "cg/bem_estar.json", "versao": "03/2026" },
+  "descricao_comercial": "descricoes/bem_estar.md",
+  "resumo": "Seguro de vida com serviços de saúde (telemedicina e terapia online) e apoio financeiro. Não é plano de saúde.",
+  "planos": {
+    "unico": { "coberturas": [ { "nome": "Morte", "capital": 10000 } ], "servicos": ["telemedicina", "terapia_online"] },
+    "essencial": { "coberturas": [ { "nome": "Morte", "capital": 10000 }, { "nome": "Doenças graves", "capital": 10000 } ], "servicos": ["telemedicina", "terapia_online", "descontos", "funeral"] },
+    "ampliado": { "coberturas": [ { "nome": "Morte", "capital": 10000 }, { "nome": "Doenças graves", "capital": 10000 }, { "nome": "Cônjuge: morte ou doença grave", "capital": 5000 } ], "servicos": ["telemedicina", "terapia_online", "descontos", "funeral"], "dependentes_servicos": 3 }
+  },
+  "regras": {
+    "idade_min": 18,
+    "idade_max": 70,
+    "carencia": "60 dias apenas para morte natural. Suicídio: 2 anos.",
+    "franquia": "Não há franquia.",
+    "arrependimento_dias": 7,
+    "reajuste": "Anual, por idade e sinistralidade, conforme CG."
+  },
+  "exclusoes_resumo": [
+    "Doenças preexistentes não declaradas",
+    "Suicídio nos 2 primeiros anos",
+    "Câncer de pele e de próstata (para doenças graves)"
+  ]
+}

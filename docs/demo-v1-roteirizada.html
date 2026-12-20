@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo – Agente de Vendas Cardif (parceiro: Magalu)</title>
+<style>
+  :root{--primary:#0086ff;--primary-dark:#0070d6;--cta:#05a335;--accent:#ff2d87;--bg:#f2f4f5;--text:#222;--muted:#6b7280;--bubble-agent:#fff;--bubble-user:#0086ff;--bubble-user-text:#fff;--radius:16px}
+  body.wa{--primary:#075e54;--primary-dark:#054d44;--cta:#25d366;--accent:#25d366;--bg:#e5ddd5;--bubble-user:#dcf8c6;--bubble-user-text:#111;--radius:8px}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--text);background:#d9dde2}
+  .wrap{display:flex;gap:24px;justify-content:center;align-items:flex-start;padding:24px;flex-wrap:wrap}
+  .phone{width:390px;height:780px;background:var(--bg);border-radius:28px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 10px 40px rgba(0,0,0,.25);border:8px solid #111}
+  header{background:var(--primary);color:#fff;padding:14px 14px 12px;display:flex;align-items:center;gap:10px}
+  header .avatar{width:38px;height:38px;border-radius:50%;background:#fff;color:var(--primary);display:grid;place-items:center;font-weight:800;font-size:15px}
+  header .t{font-weight:700;font-size:15px}
+  header .s{font-size:12px;opacity:.85}
+  .partner-tag{margin-left:auto;background:#fff;color:var(--primary);font-size:11px;font-weight:700;padding:4px 8px;border-radius:6px}
+  #chat{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:8px}
+  .msg{max-width:84%;padding:10px 12px;border-radius:var(--radius);font-size:14px;line-height:1.4;white-space:pre-line;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+  .agent{align-self:flex-start;background:var(--bubble-agent);border-bottom-left-radius:4px}
+  .user{align-self:flex-end;background:var(--bubble-user);color:var(--bubble-user-text);border-bottom-right-radius:4px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;align-self:flex-start;max-width:95%}
+  .chip{border:1.5px solid var(--primary);color:var(--primary);background:#fff;border-radius:20px;padding:7px 12px;font-size:13px;cursor:pointer;font-weight:600}
+  .chip:hover{background:var(--primary);color:#fff}
+  .cards{display:flex;flex-direction:column;gap:8px;align-self:stretch}
+  .card{background:#fff;border-radius:12px;padding:12px 14px;cursor:pointer;border:1.5px solid transparent;display:flex;justify-content:space-between;align-items:center}
+  .card:hover{border-color:var(--primary)}
+  .card .n{font-size:14px}.card .p{font-weight:800;font-size:15px;margin-top:2px}
+  .card .d{font-size:12px;color:var(--muted);margin-top:4px}
+  .card .arrow{font-size:20px;color:var(--primary)}
+  .badge{display:inline-block;background:var(--primary);color:#fff;font-size:11px;font-weight:700;padding:3px 7px;border-radius:5px;margin-bottom:4px}
+  .summary{background:#fff;border-radius:12px;padding:12px 14px;font-size:13px;align-self:stretch}
+  .summary h4{margin:0 0 8px;font-size:15px}
+  .summary .row{display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px dashed #e5e7eb}
+  .summary .row:last-child{border:0}
+  .btn{background:var(--cta);color:#fff;border:0;border-radius:10px;padding:12px;font-weight:700;font-size:15px;width:100%;cursor:pointer;margin-top:10px}
+  footer{display:flex;gap:8px;padding:10px;background:#fff;border-top:1px solid #e5e7eb}
+  body.wa footer{background:#f0f0f0}
+  footer input{flex:1;border:1px solid #d1d5db;border-radius:22px;padding:10px 14px;font-size:14px;outline:none}
+  footer button{background:var(--primary);color:#fff;border:0;border-radius:50%;width:42px;height:42px;font-size:18px;cursor:pointer}
+  .typing{font-size:12px;color:var(--muted);align-self:flex-start;padding-left:4px}
+  .panel{width:400px;background:#fff;border-radius:14px;padding:16px 18px;font-size:13px;box-shadow:0 4px 20px rgba(0,0,0,.1)}
+  .panel h3{margin:0 0 8px;font-size:15px}
+  .panel .toggle{display:flex;gap:6px;margin-bottom:12px}
+  .panel .toggle button{flex:1;padding:8px;border-radius:8px;border:1.5px solid #0086ff;background:#fff;color:#0086ff;font-weight:700;cursor:pointer}
+  .panel .toggle button.on{background:#0086ff;color:#fff}
+  pre{background:#0f172a;color:#a5f3fc;padding:10px;border-radius:8px;font-size:11px;max-height:360px;overflow:auto;white-space:pre-wrap;word-break:break-word}
+  .note{color:var(--muted);font-size:12px;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="phone">
+    <header>
+      <div class="avatar" id="avatar">M</div>
+      <div><div class="t" id="hTitle">Assistente de Seguros</div><div class="s" id="hSub">online · Magalu Seguros</div></div>
+      <div class="partner-tag" id="ptag">Seguros Cardif</div>
+    </header>
+    <div id="chat"></div>
+    <footer>
+      <input id="inp" placeholder="Digite sua mensagem..." autocomplete="off">
+      <button id="send" aria-label="Enviar">➤</button>
+    </footer>
+  </div>
+
+  <div class="panel">
+    <h3>Painel da demo</h3>
+    <div class="toggle">
+      <button id="chPlugin" class="on">Plug-in do parceiro</button>
+      <button id="chWa">Prévia WhatsApp (fase 2)</button>
+    </div>
+    <button class="chip" id="restart" style="margin-bottom:10px">↺ Reiniciar conversa</button>
+    <div><b>Estado da sessão</b> (o que a API manteria por cliente):</div>
+    <pre id="state"></pre>
+    <div><b>Último evento emitido</b> (webhook p/ parceiro/Cardif):</div>
+    <pre id="event">—</pre>
+    <div class="note">Demo roteirizada (sem LLM): o mesmo motor de conversa atende os dois canais; só o tema muda. Preços fixos por produto, vindos do catálogo abaixo no código (<code>CATALOG</code>). Pagamento e emissão são simulados.</div>
+  </div>
+</div>
+
+<script>
+/* ===== Config white-label do parceiro ===== */
+const PARTNER = {
+  id:"magalu", name:"Magalu", assistant:"Assistente de Seguros",
+  insurer:"Cardif", channels:["plugin","whatsapp"],
+  products:["casa_protegida","bem_estar"]
+};
+
+/* ===== Catálogo (preço fixo por plano) ===== */
+const CATALOG = {
+  casa_protegida:{
+    name:"Casa Protegida", insurer:"Cardif do Brasil Vida e Previdência", susep:"15414.901351/2016-11",
+    pitch:"Assistências 24h (encanador, eletricista, chaveiro e mais) + coberturas para o seu lar.",
+    plans:[
+      {id:"cp12", name:"12 meses de proteção", installments:12, price:20.75},
+      {id:"cp24", name:"24 meses de proteção", installments:12, price:36.58}
+    ],
+    coverages:[["Incêndio / explosão","R$ 88.000"],["Raio","R$ 88.000"],["Perda de aluguel","R$ 8.700"],["Danos elétricos","R$ 3.800"],["Vendaval / granizo","R$ 3.800"],["Roubo / furto","R$ 3.800"]],
+    rules:"Sem carência e sem franquia. Vigência começa 24h após a contratação. Cancelamento grátis em até 7 dias.",
+    exclusions:"Atos intencionais (dolo), antenas e muros em vendaval, instalações irregulares e imóvel de uso só comercial.",
+    bonus:"Sorteio de R$ 10 mil por 3 meses."
+  },
+  bem_estar:{
+    name:"Proteção Bem-Estar", insurer:"Cardif Seguros e Previdência", susep:"15414.607018/2025-17",
+    pitch:"Telemedicina, terapia online e apoio financeiro. Não é plano de saúde.",
+    plans:[
+      {id:"beU", name:"Único (para você)", price:12.42, desc:"Telemedicina, terapia online, vida R$ 10 mil"},
+      {id:"beE", name:"Essencial (para você)", price:20.75, desc:"+ doenças graves R$ 10 mil, funeral R$ 5 mil, descontos"},
+      {id:"beA", name:"Ampliado (você + 3 dependentes)", price:36.58, desc:"+ 3 dependentes, cônjuge R$ 5 mil (doença grave/morte)"}
+    ],
+    rules:"Idade de 18 a 70 anos. Carência de 60 dias só para morte natural. Sem franquia.",
+    exclusions:"Doenças preexistentes, suicídio (carência de 2 anos), câncer de pele e de próstata."
+  }
+};
+
+const brl = v => "R$ " + v.toFixed(2).replace(".",",");
+const $ = id => document.getElementById(id);
+let S, channel = "plugin";
+
+function reset(){
+  S = {session_id:"sess_"+Math.random().toString(36).slice(2,8), partner:PARTNER.id, channel,
+       step:"start", product:null, plan:null, eligibility:{}, customer:{}, beneficiaries:null, status:"em_andamento"};
+  $("chat").innerHTML=""; emit("session.started",{}); render(); go("start");
+}
+function render(){ $("state").textContent = JSON.stringify(S,null,2); }
+function emit(type,data){ $("event").textContent = JSON.stringify({type, session_id:S.session_id, partner:PARTNER.id, channel:S.channel, at:new Date().toISOString(), ...data},null,2); }
+
+function scroll(){ const c=$("chat"); c.scrollTop=c.scrollHeight; }
+function say(text){ const d=document.createElement("div"); d.className="msg agent"; d.innerHTML=text; $("chat").appendChild(d); scroll(); }
+function me(text){ const d=document.createElement("div"); d.className="msg user"; d.textContent=text; $("chat").appendChild(d); scroll(); }
+function clearOptions(){ document.querySelectorAll("#chat .chips,#chat .cards").forEach(e=>e.remove()); }
+function chips(list){
+  const w=document.createElement("div"); w.className="chips";
+  list.forEach(([label,fn])=>{ const b=document.createElement("button"); b.className="chip"; b.textContent=label;
+    b.onclick=()=>{ clearOptions(); me(label); fn(); }; w.appendChild(b); });
+  $("chat").appendChild(w); scroll();
+}
+function planCards(prod){
+  const P=CATALOG[prod], w=document.createElement("div"); w.className="cards";
+  P.plans.forEach(pl=>{
+    const c=document.createElement("div"); c.className="card";
+    const price = pl.installments ? `${pl.installments}x ${brl(pl.price)}/mês` : `${brl(pl.price)}/mês`;
+    c.innerHTML=`<div><div class="n">${pl.name}</div><div class="p">${price}</div>${pl.desc?`<div class="d">${pl.desc}</div>`:""}</div><div class="arrow">›</div>`;
+    c.onclick=()=>{ clearOptions(); me(pl.name); S.plan=pl.id; render(); emit("plan.selected",{product:prod,plan:pl.id,price:pl.price}); go(prod==="casa_protegida"?"cp_data":"be_age"); };
+    w.appendChild(c);
+  });
+  $("chat").appendChild(w); scroll();
+}
+function ask(field,label,next,validate){
+  S.awaiting={field,next,validate,label}; render(); say(label);
+}
+function planOf(){ return CATALOG[S.product].plans.find(p=>p.id===S.plan); }
+
+let queue=Promise.resolve();
+function go(step){
+  S.step=step; render();
+  queue = queue.then(()=>new Promise(r=>setTimeout(r,350))).then(()=>FLOW[step]());
+}
+
+const FLOW = {
+  start(){
+    say(`Oi! Eu sou o ${PARTNER.assistant} da <b>${PARTNER.name}</b>, com seguros ${PARTNER.insurer}. 😊\nPosso te ajudar a proteger sua casa ou cuidar de você e da sua família. O que você procura?`);
+    chips([["🏠 Proteger minha casa",()=>{S.product="casa_protegida";go("cp_intro")}],
+           ["💙 Cuidar da minha saúde e bem-estar",()=>{S.product="bem_estar";go("be_intro")}],
+           ["Quero tirar uma dúvida",()=>go("faq")]]);
+  },
+  faq(){ say("Claro! Pode perguntar sobre preço, coberturas, carência, franquia, cancelamento ou exclusões. É só digitar."); },
+
+  /* ---- Casa Protegida ---- */
+  cp_intro(){
+    const P=CATALOG.casa_protegida; emit("product.viewed",{product:"casa_protegida"});
+    say(`<span class="badge">${PARTNER.name.toLowerCase()} indica ✓</span>\n<b>${P.name}</b>\n${P.pitch}\n\nAntes de mostrar os planos, preciso confirmar 3 coisas rapidinho.`);
+    go("cp_q1");
+  },
+  cp_q1(){ say("O imóvel é de <b>alvenaria</b>?"); chips([["Sim",()=>{S.eligibility.alvenaria=true;go("cp_q2")}],["Não",()=>inelig("O Casa Protegida só cobre imóveis de alvenaria.")]]); },
+  cp_q2(){ say("É sua <b>residência fixa</b> (onde você mora, não casa de veraneio)?"); chips([["Sim",()=>{S.eligibility.residencia_fixa=true;go("cp_q3")}],["Não",()=>inelig("O seguro vale apenas para residência fixa.")]]); },
+  cp_q3(){ say("O imóvel é de uso <b>residencial</b>?"); chips([["Sim, só moradia",()=>{S.eligibility.uso_residencial=true;go("cp_plans")}],["É só comercial",()=>inelig("Imóveis de uso exclusivamente comercial não são cobertos.")]]); },
+  cp_plans(){
+    const P=CATALOG.casa_protegida; render(); emit("eligibility.passed",{product:"casa_protegida"});
+    say(`Perfeito, seu imóvel se enquadra! ✅\n\n<b>Coberturas incluídas:</b>\n${P.coverages.map(c=>"• "+c[0]+": "+c[1]).join("\n")}\n\n${P.rules}\n🎁 ${P.bonus}\n\nEscolha o seu plano:`);
+    planCards("casa_protegida");
+  },
+  cp_data(){ ask("nome","Ótima escolha! Para emitir, me diga seu <b>nome completo</b>:","cp_cpf",v=>v.trim().split(" ").length>=2||"Preciso do nome e sobrenome."); },
+  cp_cpf(){ ask("cpf","Agora seu <b>CPF</b> (só números):","cp_cep",validCPF); },
+  cp_cep(){ ask("cep","Qual o <b>CEP do imóvel</b> que será protegido?","cp_num",v=>/^\d{5}-?\d{3}$/.test(v.trim())||"CEP inválido. Ex: 01310-100"); },
+  cp_num(){ ask("numero","Número e complemento do imóvel:","summary",v=>v.trim().length>0||"Informe o número."); },
+
+  /* ---- Bem-Estar ---- */
+  be_intro(){
+    const P=CATALOG.bem_estar; emit("product.viewed",{product:"bem_estar"});
+    say(`<span class="badge">${PARTNER.name.toLowerCase()} indica ✓</span>\n<b>${P.name}</b>\n${P.pitch}\n\n${P.rules}\n\nEscolha a proteção ideal:`);
+    planCards("bem_estar");
+  },
+  be_age(){ ask("nascimento","Qual sua <b>data de nascimento</b>? (dd/mm/aaaa)","be_health",v=>{
+      const m=v.trim().match(/^(\d{2})\/(\d{2})\/(\d{4})$/); if(!m) return "Use o formato dd/mm/aaaa.";
+      const d=new Date(+m[3],+m[2]-1,+m[1]); const age=Math.floor((Date.now()-d)/31557600000);
+      S.customer.idade=age; if(age<18||age>70) return {stop:`Este seguro é para pessoas de 18 a 70 anos (você tem ${age}).`}; return true; }); },
+  be_health(){
+    say("Você declara estar em <b>plena atividade</b> e em <b>boas condições de saúde</b> hoje?\n<small>(É uma exigência das Condições Gerais do seguro.)</small>");
+    chips([["Sim, declaro",()=>{S.eligibility.declaracao_saude=true;go("be_name")}],["Não",()=>inelig("Neste momento a contratação exige plena atividade e boas condições de saúde.")]]);
+  },
+  be_name(){ ask("nome","Seu <b>nome completo</b>:","be_cpf",v=>v.trim().split(" ").length>=2||"Preciso do nome e sobrenome."); },
+  be_cpf(){ ask("cpf","Seu <b>CPF</b> (só números):","be_benef",validCPF); },
+  be_benef(){
+    say("Quem serão seus <b>beneficiários</b> do capital de vida?");
+    chips([["Herdeiros legais",()=>{S.beneficiaries="herdeiros_legais";go("summary")}],["Quero indicar alguém",()=>go("be_benef_name")]]);
+  },
+  be_benef_name(){ ask("beneficiario","Nome e parentesco do beneficiário (ex: Maria Silva, mãe):","summary",v=>{S.beneficiaries=v.trim();return v.trim().length>3||"Informe nome e parentesco.";}); },
+
+  /* ---- Fechamento comum ---- */
+  summary(){
+    const P=CATALOG[S.product], pl=planOf(); emit("quote.created",{product:S.product,plan:pl.id,price:pl.price});
+    const total = pl.installments? `${pl.installments}x ${brl(pl.price)}` : `${brl(pl.price)}/mês`;
+    const box=document.createElement("div"); box.className="summary";
+    box.innerHTML=`<h4>Resumo da contratação</h4>
+      <div class="row"><span>Seguro</span><b>${P.name}</b></div>
+      <div class="row"><span>Plano</span><b>${pl.name}</b></div>
+      <div class="row"><span>Valor</span><b>${total}</b></div>
+      <div class="row"><span>Titular</span><b>${S.customer.nome}</b></div>
+      ${S.customer.cep?`<div class="row"><span>Imóvel</span><b>CEP ${S.customer.cep}, ${S.customer.numero}</b></div>`:""}
+      ${S.beneficiaries?`<div class="row"><span>Beneficiários</span><b>${S.beneficiaries==="herdeiros_legais"?"Herdeiros legais":S.beneficiaries}</b></div>`:""}
+      <div class="row"><span>Seguradora</span><b>${P.insurer}</b></div>
+      <div class="row"><span>Processo Susep</span><b>${P.susep}</b></div>
+      <div class="note"><b>Não cobre:</b> ${P.exclusions}</div>`;
+    $("chat").appendChild(box); scroll();
+    say("Confere tudo? Ao confirmar você declara que leu o resumo e as <u>Condições Gerais</u>.");
+    chips([["✅ Confirmar e pagar",()=>go("pay")],["Trocar plano",()=>go(S.product==="casa_protegida"?"cp_plans":"be_intro")],["Cancelar",()=>{S.status="abandonado";render();emit("session.abandoned",{step:"summary"});say("Tudo bem! Se mudar de ideia, é só me chamar. 💙");}]]);
+  },
+  pay(){
+    say("Como prefere pagar? (cobrança recorrente no cartão do parceiro)");
+    chips([["💳 Cartão Magalu ****4321",()=>go("done")],["Pix (1ª parcela)",()=>go("done")]]);
+  },
+  done(){
+    const pl=planOf(), policy="CDF-"+Date.now().toString().slice(-8);
+    S.status="emitido"; S.policy=policy; render();
+    emit("policy.issued",{policy, product:S.product, plan:pl.id, price:pl.price, customer:{nome:S.customer.nome,cpf_mask:S.customer.cpf.replace(/^(\d{3})\d{6}/,"$1******")}});
+    say(`🎉 Pronto, <b>${S.customer.nome.split(" ")[0]}</b>! Seu seguro foi contratado.\nNº do certificado: <b>${policy}</b>\n${S.product==="casa_protegida"?"A cobertura começa em 24h.":"A carência de 60 dias vale só para morte natural; os serviços já podem ser usados."}\n\nVocê recebe o certificado e as Condições Gerais por e-mail. Pode cancelar sem custo em até 7 dias por este mesmo canal.`);
+  }
+};
+
+function inelig(reason){ S.status="inelegivel"; render(); emit("eligibility.failed",{product:S.product,reason});
+  say(`Poxa, ${reason} 😕\nPosso te mostrar outra opção?`);
+  chips([["Ver outros seguros",()=>{S.status="em_andamento";go("start")}]]); }
+
+function validCPF(v){ const c=v.replace(/\D/g,""); if(c.length!==11||/^(\d)\1+$/.test(c)) return "CPF inválido, confere pra mim?";
+  let s=0; for(let i=0;i<9;i++) s+=+c[i]*(10-i); let d1=(s*10)%11%10; s=0; for(let i=0;i<10;i++) s+=+c[i]*(11-i); let d2=(s*10)%11%10;
+  return (d1==+c[9]&&d2==+c[10])||"CPF inválido, confere pra mim?"; }
+
+/* ===== FAQ por palavra-chave (no produto real: LLM restrito às CGs) ===== */
+function faq(t){
+  const P = S.product? CATALOG[S.product] : null, x=t.toLowerCase();
+  const both = k => [CATALOG.casa_protegida,CATALOG.bem_estar].map(p=>`<b>${p.name}:</b> ${k(p)}`).join("\n");
+  if(/pre[çc]o|valor|quanto|custa/.test(x)) return both(p=>p.plans.map(pl=>`${pl.name} ${brl(pl.price)}/mês`).join("; "));
+  if(/car[êe]ncia/.test(x)) return "Casa Protegida: sem carência (vigência em 24h).\nProteção Bem-Estar: 60 dias só para morte natural; suicídio 2 anos.";
+  if(/franquia/.test(x)) return "Nenhum dos dois seguros tem franquia.";
+  if(/cancel|arrepend|desist/.test(x)) return "Você pode cancelar sem custo em até 7 dias pelo mesmo canal da compra.";
+  if(/exclu|n[ãa]o cobre/.test(x)) return P? `<b>${P.name} não cobre:</b> ${P.exclusions}` : both(p=>p.exclusions);
+  if(/cobert|cobre|inclui/.test(x)) return P&&P.coverages? P.coverages.map(c=>"• "+c[0]+": "+c[1]).join("\n") : both(p=>p.pitch);
+  if(/plano de sa[úu]de|conv[êe]nio/.test(x)) return "A Proteção Bem-Estar <b>não</b> é plano de saúde: oferece telemedicina, terapia online e apoio financeiro.";
+  if(/humano|atendente|pessoa/.test(x)) return "Vou te transferir para um atendente. (Na demo, o evento <code>handoff.requested</code> é emitido.)";
+  return null;
+}
+
+function onSend(){
+  const v=$("inp").value.trim(); if(!v) return; $("inp").value=""; me(v);
+  if(S.awaiting){
+    const a=S.awaiting, r=a.validate? a.validate(v): true;
+    if(r && r.stop){ S.awaiting=null; inelig(r.stop.replace(/\.$/,"").replace(/^./,c=>c.toLowerCase())); return; }
+    if(r!==true){ say(r); return; }
+    S.customer[a.field]=a.field==="cpf"? v.replace(/\D/g,""): v.trim(); S.awaiting=null; render(); go(a.next); return;
+  }
+  const ans=faq(v);
+  if(/humano|atendente/.test(v.toLowerCase())) emit("handoff.requested",{reason:"pedido do cliente"});
+  say(ans || "Não entendi muito bem 🤔 Posso te ajudar com preço, coberturas, carência, franquia, cancelamento ou exclusões. Ou escolha uma opção acima.");
+  if(S.step==="faq"||S.step==="start"){ clearOptions(); go("start"); }
+}
+
+function setChannel(ch){
+  channel=ch; document.body.classList.toggle("wa",ch==="whatsapp");
+  $("chPlugin").classList.toggle("on",ch==="plugin"); $("chWa").classList.toggle("on",ch==="whatsapp");
+  $("hSub").textContent = ch==="whatsapp" ? "Conta comercial · Magalu" : "online · Magalu Seguros";
+  reset();
+}
+$("send").onclick=onSend; $("inp").onkeydown=e=>{if(e.key==="Enter")onSend();};
+$("restart").onclick=reset; $("chPlugin").onclick=()=>setChannel("plugin"); $("chWa").onclick=()=>setChannel("whatsapp");
+reset();
+</script>
+</body>
+</html>

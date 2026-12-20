@@ -1,0 +1,31 @@
+{
+  "id": "casa_protegida",
+  "nome": "Casa Protegida",
+  "tipo": "residencial",
+  "seguradora": "Cardif do Brasil Vida e Previdência S.A.",
+  "susep": "15414.901351/2016-11",
+  "condicoes_gerais": { "arquivo": "cg/casa_protegida.json", "versao": "dez/2025" },
+  "descricao_comercial": "descricoes/casa_protegida.md",
+  "resumo": "Assistências 24h para a casa e coberturas para incêndio, raio, explosão, danos elétricos, vendaval, roubo e perda de aluguel.",
+  "coberturas": [
+    { "id": "incendio_explosao", "nome": "Incêndio / explosão", "lmi": 88000 },
+    { "id": "raio", "nome": "Queda de raio", "lmi": 88000 },
+    { "id": "perda_aluguel", "nome": "Perda ou pagamento de aluguel", "lmi": 8700 },
+    { "id": "danos_eletricos", "nome": "Danos elétricos", "lmi": 3800 },
+    { "id": "vendaval_granizo", "nome": "Vendaval / granizo", "lmi": 3800 },
+    { "id": "roubo_furto", "nome": "Roubo ou furto qualificado", "lmi": 3800 }
+  ],
+  "regras": {
+    "carencia": "Não há carência.",
+    "franquia": "Não há franquia.",
+    "inicio_vigencia": "24 horas após a contratação.",
+    "arrependimento_dias": 7,
+    "um_seguro_por_imovel": true
+  },
+  "exclusoes_resumo": [
+    "Atos intencionais (dolo) do segurado",
+    "Antenas, muros e cercas em caso de vendaval",
+    "Instalações elétricas irregulares",
+    "Imóvel de uso exclusivamente comercial"
+  ]
+}

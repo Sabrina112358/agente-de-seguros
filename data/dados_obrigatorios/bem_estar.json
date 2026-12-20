@@ -1,0 +1,13 @@
+{
+  "produto": "bem_estar",
+  "observacao": "Campos em ordem de prioridade. Elegibilidade bloqueia a venda.",
+  "campos": [
+    { "id": "data_nascimento", "rotulo": "Data de nascimento (dd/mm/aaaa)", "tipo": "elegibilidade", "prioridade": 1, "obrigatorio": true, "validacao": "data", "idade_min": 18, "idade_max": 70, "motivo_recusa": "O seguro é para pessoas de 18 a 70 anos.", "lgpd": "pessoal" },
+    { "id": "declaracao_saude", "rotulo": "Declara estar em plena atividade e em boas condições de saúde?", "tipo": "elegibilidade", "prioridade": 2, "obrigatorio": true, "esperado": true, "motivo_recusa": "A contratação exige plena atividade e boas condições de saúde.", "lgpd": "sensivel" },
+    { "id": "nome", "rotulo": "Nome completo", "tipo": "texto", "prioridade": 10, "obrigatorio": true, "validacao": "nome_completo", "lgpd": "pessoal" },
+    { "id": "cpf", "rotulo": "CPF", "tipo": "texto", "prioridade": 11, "obrigatorio": true, "validacao": "cpf", "lgpd": "pessoal" },
+    { "id": "email", "rotulo": "E-mail para receber o certificado", "tipo": "texto", "prioridade": 12, "obrigatorio": true, "validacao": "email", "lgpd": "pessoal" },
+    { "id": "beneficiarios", "rotulo": "Beneficiários (nome e parentesco) ou 'herdeiros legais'", "tipo": "texto", "prioridade": 13, "obrigatorio": true, "lgpd": "pessoal" },
+    { "id": "dependentes", "rotulo": "Nome e parentesco de até 3 dependentes", "tipo": "texto", "prioridade": 14, "obrigatorio": true, "somente_planos": ["ampliado"], "lgpd": "pessoal" }
+  ]
+}
