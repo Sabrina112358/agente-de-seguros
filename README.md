@@ -1,4 +1,4 @@
-# Agente de seguros – demo white-label (parceiro Magalu) na Domino
+# Agente de seguros – demo white-label na Domino
 
 MVP conversacional: um agente com **Gemma** que vende **Casa Protegida** e **Proteção Bem-Estar** no layout do parceiro, exposto por uma API HTTP. Feito para rodar como **App na Domino**, chamando um **endpoint de LLM da Domino** (vLLM, compatível com OpenAI).
 
