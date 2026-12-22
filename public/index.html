@@ -94,9 +94,13 @@ function renderUI(bloco) {
 
 // Caminhos relativos à URL do app: funciona atrás do proxy da Domino (/apps/<id>/...).
 const BASE = location.pathname.endsWith("/") ? location.pathname : location.pathname + "/";
+const FALHA = "Não consegui me conectar agora. Tente de novo em instantes, por favor.";
 async function api(metodo, caminho, corpo) {
-  const r = await fetch(BASE + caminho, { method: metodo, headers: { "content-type": "application/json" }, body: corpo ? JSON.stringify(corpo) : undefined });
-  const j = await r.json(); if (!r.ok) throw new Error(j.detalhe || j.erro); return j;
+  const r = await fetch(BASE + caminho, { method: metodo, headers: { "content-type": "application/json" }, body: corpo ? JSON.stringify(corpo) : undefined })
+    .catch(() => { throw new Error(FALHA); });
+  const j = await r.json().catch(() => null);
+  if (!r.ok || !j) throw new Error(j?.erro || FALHA);
+  return j;
 }
 
 async function enviar(texto) {
@@ -128,7 +132,7 @@ async function iniciar() {
 $("env").onclick = () => enviar($("inp").value);
 $("inp").onkeydown = (e) => { if (e.key === "Enter") enviar($("inp").value); };
 $("reiniciar").onclick = iniciar;
-iniciar().catch((e) => bolha("⚠️ API fora do ar: " + e.message, "agente"));
+iniciar().catch((e) => bolha("⚠️ " + e.message, "agente"));
 </script>
 </body>
 </html>

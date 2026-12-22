@@ -7,6 +7,7 @@ import uuid
 from flask import Flask, jsonify, request, send_from_directory
 
 from agente.agente import criar_agente, estado_publico
+from agente.llm import limite_excedido
 from agente.store import carregar
 
 store = carregar()
@@ -67,8 +68,10 @@ def mensagem(sid):
     try:
         return jsonify(responder(s, texto[:2000]))
     except Exception as e:  # noqa: BLE001
-        app.logger.exception("falha no agente")
-        return jsonify({"erro": "falha ao falar com o modelo", "detalhe": str(e)}), 502
+        app.logger.exception("falha no agente (sessão %s)", sid)  # o detalhe técnico fica só no log
+        if limite_excedido(e):
+            return erro("Estou com muitos atendimentos agora. Aguarde um minuto e envie sua mensagem de novo, por favor.", 503)
+        return erro("Tive um problema para responder agora. Pode enviar sua mensagem de novo, por favor?", 502)
     finally:
         travas[sid].release()
 

@@ -1,25 +1,24 @@
 # Agente de seguros – demo white-label na Domino
 
-MVP conversacional: um agente com **Gemma** que vende **Casa Protegida** e **Proteção Bem-Estar** no layout do parceiro, exposto por uma API HTTP. Feito para rodar como **App na Domino**, chamando um **endpoint de LLM da Domino** (vLLM, compatível com OpenAI).
+MVP conversacional: um agente que vende **Casa Protegida** e **Proteção Bem-Estar** no layout do parceiro, exposto por uma API HTTP. Roda como **App na Domino** e usa um modelo do **gateway de LLM da Domino**, sem chave. Modelo atual: Llama 3.3 70B.
 
 ```
 Domino
-├── Endpoint de LLM (Models > Register > Endpoints, ambiente "Domino vLLM", GPU)  ← Gemma
-└── App (este projeto, app.sh)  ── Flask: chat + API v1/...  ── chama o endpoint com o token da Domino
+├── Gateway de LLM (painel "Gateway LLMs" do workspace)  ← Llama 3.3 70B, Gemma e outros
+└── App (este projeto, app.sh)  ── Flask: chat + API v1/...  ── chama o gateway pelo cliente do MLflow
 ```
 
 ## Deploy na Domino
-1. **Registrar o Gemma**: *Models > Register* (Hugging Face ou MLflow). Use o maior tamanho que o hardware de GPU suportar.
-2. **Criar o endpoint**: aba *Endpoints* do modelo, ambiente **Domino vLLM**, hardware com GPU.
-   Em *Configuration > Advanced > vLLM arguments*, ative chamada de ferramentas:
-   `--enable-auto-tool-choice --tool-call-parser <parser do Gemma>` (confira o parser disponível na versão do vLLM da Domino).
-   Se não for possível, use `LLM_TOOL_MODE=prompt` (abaixo).
-3. **Variáveis de ambiente do projeto** (*Project settings > Environment variables*):
-   - `LLM_BASE_URL` = URL da aba *Calling* do endpoint
-   - `LLM_MODEL` = nome do modelo no endpoint
-   - `LLM_TOOL_MODE` = `native` ou `prompt`
-4. **Publicar o App**: suba esta pasta no projeto (ou conecte o Git) e publique em *Deployments > Apps*. A Domino roda o `app.sh`, que instala o Flask e sobe na porta 8888 em `0.0.0.0`.
-   O token do endpoint é lido de `http://localhost:8899/access-token` a cada chamada (renovação automática).
+1. **Suba esta pasta** no projeto (ou conecte o Git). O ambiente precisa ter o pacote `mlflow`; ele não está no `requirements.txt` para não trocar a versão da Domino.
+2. **Confira o modelo** no `app.sh`: `LLM_MODEL` é o nome do endpoint, como aparece no código copiado do painel *Gateway LLMs*.
+3. **Teste no workspace**: `PORT=8890 bash app.sh` (a 8888 fica ocupada no workspace).
+4. **Sync All** e publique em *Deployments > Apps*. A Domino instala o `requirements.txt` e roda o `app.sh` na porta 8888.
+
+Os valores do `app.sh` são padrões: uma variável de ambiente do projeto com o mesmo nome tem prioridade.
+
+**Erros do modelo:** o cliente vê uma mensagem amigável e o detalhe técnico fica no log do App. No gateway, respostas 429 são repetidas automaticamente (até 4 vezes, cerca de 30 s).
+
+**Alternativa, endpoint próprio (vLLM):** `LLM_BACKEND=openai` com `LLM_BASE_URL` e `LLM_MODEL` da aba *Calling*. O token é lido de `http://localhost:8899/access-token`.
 
 ## Rodar fora da Domino (opcional)
 ```bash
@@ -29,10 +28,14 @@ python app.py                           # http://localhost:8888
 python -m unittest -v                   # testes com modelo simulado
 ```
 
+Padrões do código; o `app.sh` define outros para a Domino.
+
 | Variável | Padrão | Uso |
 |---|---|---|
+| `LLM_BACKEND` | `openai` | `domino` para o gateway da Domino |
+| `MLFLOW_HTTP_REQUEST_MAX_RETRIES` | do MLflow | Novas tentativas no gateway (`app.sh` usa 4) |
 | `LLM_BASE_URL` | `http://localhost:11434/v1` | Endpoint compatível com OpenAI (Domino vLLM, Ollama, LM Studio) |
-| `LLM_MODEL` | `gemma4` | Nome do modelo |
+| `LLM_MODEL` | `gemma4` | Nome do modelo, ou do endpoint no gateway |
 | `LLM_API_KEY` | vazio | Token fixo. Se vazio, usa `LLM_TOKEN_URL` |
 | `LLM_TOKEN_URL` | `http://localhost:8899/access-token` | Token da Domino |
 | `LLM_TOOL_MODE` | `native` | `prompt` se o endpoint não suportar tool calling |
@@ -49,7 +52,7 @@ python -m unittest -v                   # testes com modelo simulado
 | `data/cg/*.json` | Condições Gerais quebradas por seção (gerado por `scripts/chunk_cg.py`). | Gerado do PDF |
 | `agente/ferramentas.py` | Ferramentas do agente e travas de negócio. | Dev |
 | `agente/agente.py` | Prompt, loop do agente e validação dos argumentos. | Dev |
-| `agente/llm.py` | Cliente do modelo (endpoint e token). | Dev |
+| `agente/llm.py` | Cliente do modelo (gateway da Domino ou API OpenAI). | Dev |
 | `app.py` / `app.sh` | API HTTP + chat / entrada do App Domino. | Dev |
 | `public/index.html` | Chat que lê o tema do parceiro pela API. | Dev |
 
